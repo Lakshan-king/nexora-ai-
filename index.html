@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d1b">
+<title>Nexora AI — Creator Studio</title>
+<style>
+:root{--bg:#080d1b;--panel:#10182b;--panel2:#151f35;--line:#25324b;--text:#eef3ff;--muted:#98a8c5;--purple:#875cff;--cyan:#26d9ee;--good:#43d6a0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#22204a 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.app{max-width:1180px;margin:auto;padding:22px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.04em}.mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(140deg,#1bcbf2,#633cff 70%);display:grid;place-items:center;box-shadow:0 8px 30px #4b35ca55}.mark svg{width:27px}.brand small{display:block;color:#9aa9c5;font-size:10px;letter-spacing:.2em;font-weight:600}.top-actions{display:flex;gap:9px;align-items:center}.pill,.ghost,.primary{border:1px solid var(--line);border-radius:12px;padding:9px 13px;background:#111a2d;color:var(--text)}.primary{border:0;background:linear-gradient(110deg,#7449f5,#1aaed2);font-weight:750;padding:11px 16px;box-shadow:0 8px 25px #6445db44}.hero{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:26px 0}.eyebrow{color:#9e8aff;text-transform:uppercase;letter-spacing:.17em;font-size:11px;font-weight:800}.hero h1{font-size:clamp(28px,5vw,43px);line-height:1.1;margin:8px 0}.hero p{color:var(--muted);margin:0;max-width:570px}.status{border:1px solid #315b65;color:#8ce9e6;background:#0e2932;border-radius:99px;padding:7px 11px;font-size:12px;white-space:nowrap}
+.layout{display:grid;grid-template-columns:235px 1fr;gap:18px}.side,.main,.card{background:linear-gradient(160deg,#121c30,#0d1526);border:1px solid var(--line);border-radius:19px}.side{padding:14px;height:max-content}.side h3{font-size:11px;color:#7184a6;letter-spacing:.16em;padding:5px 10px}.nav{display:flex;gap:11px;align-items:center;width:100%;padding:11px 12px;border:0;background:transparent;color:#b7c4dc;border-radius:11px;text-align:left;margin:3px 0}.nav.active{background:#28234a;color:white;box-shadow:inset 3px 0 #9b79ff}.nav span{width:22px;text-align:center}.side-note{margin-top:18px;padding:13px;border-radius:13px;background:#151d35;color:#9baaca;font-size:12px}.main{padding:20px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.section-head h2{font-size:19px;margin:0}.section-head p{color:var(--muted);font-size:13px;margin:3px 0 0}.tool-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px}.tool{border:1px solid var(--line);border-radius:14px;background:#111a2d;color:#b8c5dc;padding:13px 10px;text-align:left}.tool b{display:block;font-size:13px;margin-top:8px;color:#edf2ff}.tool .ico{font-size:20px}.tool.active{border-color:#8d6cff;background:#211d40;box-shadow:0 0 0 1px #8d6cff33}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:#b5c2da;font-weight:650}.field input,.field textarea,.field select{width:100%;background:#090f1e;border:1px solid #2b3852;border-radius:11px;padding:12px;color:var(--text);outline:none}.field textarea{min-height:115px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:#8a6bff}.form-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}.hint{font-size:11px;color:#8091b0}.output{margin-top:20px;border:1px solid #2a3954;border-radius:15px;background:#0a1222;padding:15px;display:none}.output.show{display:block}.output-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.output h3{font-size:14px;margin:0}.output textarea{width:100%;min-height:180px;background:#0e1729;border:1px solid #273651;border-radius:10px;padding:12px;color:#e9f0ff;line-height:1.6}.mini{border:1px solid #34435f;background:#17233a;color:#eaf0ff;border-radius:9px;padding:7px 10px;font-size:12px}.bottom{color:#7586a5;font-size:11px;text-align:center;margin:20px 0}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#172b36;border:1px solid #2d726f;color:#baf6e4;padding:10px 15px;border-radius:12px;display:none}
+@media(max-width:780px){.app{padding:14px}.layout{grid-template-columns:1fr}.side{display:flex;overflow:auto;gap:3px;padding:8px}.side h3,.side-note{display:none}.nav{white-space:nowrap;width:auto;padding:9px 12px}.tool-grid{grid-template-columns:repeat(2,1fr)}.hero{align-items:start;flex-direction:column}.main{padding:14px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.top{margin-bottom:18px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+ <div class="brand"><div class="mark"><svg viewBox="0 0 32 32" fill="none"><path d="M5 24 15.8 6l4.3 7.1L14 24H5Z" stroke="white" stroke-width="2.5" stroke-linejoin="round"/><path d="m17 24 4.5-7.4L27 24h-10Z" fill="white" opacity=".9"/><path d="M24.5 4v5M22 6.5h5" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg></div><div>NEXORA AI<small>CREATOR STUDIO</small></div></div>
+ <div class="top-actions"><button class="pill" id="langBtn">EN / සිං</button><button class="pill">Free Plan</button></div>
+</header>
+<section class="hero"><div><div class="eyebrow">Your creative workspace</div><h1 id="welcome">Create beyond limits.</h1><p id="intro">Turn your ideas into scripts, captions and content plans with one creative toolkit.</p></div><div class="status">✦ Early preview</div></section>
+<div class="layout">
+ <aside class="side">
+  <h3>WORKSPACE</h3>
+  <button class="nav active" data-page="studio"><span>✧</span> Creator Studio</button>
+  <button class="nav" data-page="projects"><span>▤</span> My Projects</button>
+  <button class="nav" data-page="planner"><span>▦</span> Content Planner</button>
+  <button class="nav" data-page="settings"><span>⚙</span> Settings</button>
+  <div class="side-note">Your ideas deserve a bigger stage.<br><br><b style="color:#d8ceff">Nexora AI</b><br>Create Beyond Limits.</div>
+ </aside>
+ <main class="main">
+  <div class="section-head"><div><h2 id="panelTitle">What are we creating today?</h2><p id="panelSub">Choose a tool to get started.</p></div></div>
+  <div class="tool-grid">
+   <button class="tool active" data-tool="script"><span class="ico">✍️</span><b>Script Writer</b></button>
+   <button class="tool" data-tool="caption"><span class="ico">#️⃣</span><b>Caption & Hashtags</b></button>
+   <button class="tool" data-tool="title"><span class="ico">💡</span><b>Title Ideas</b></button>
+   <button class="tool" data-tool="storyboard"><span class="ico">🎬</span><b>Storyboard</b></button>
+  </div>
+  <div class="form-grid">
+   <div class="field full"><label for="topic" id="topicLabel">What is your content about?</label><input id="topic" placeholder="e.g. The lost city of Atlantis"></div>
+   <div class="field"><label for="platform" id="platformLabel">Platform</label><select id="platform"><option>YouTube</option><option>TikTok</option><option>Instagram</option><option>Facebook</option></select></div>
+   <div class="field"><label for="tone" id="toneLabel">Tone / Style</label><select id="tone"><option>Documentary</option><option>Professional</option><option>Funny</option><option>Inspirational</option><option>Educational</option></select></div>
+   <div class="field"><label for="length" id="lengthLabel">Length</label><select id="length"><option>Short (under 60 sec)</option><option>1–3 minutes</option><option>5–10 minutes</option><option>10–15 minutes</option></select></div>
+   <div class="field"><label for="language" id="languageLabel">Output language</label><select id="language"><option>English</option><option>Sinhala</option></select></div>
+   <div class="field full"><label for="details" id="detailsLabel">Extra instructions (optional)</label><textarea id="details" placeholder="Audience, key points, call to action..."></textarea></div>
+  </div>
+  <div class="form-actions"><span class="hint" id="hint">Real AI · API connection required</span><button class="primary" id="generate">✦ Generate with AI</button></div>
+  <section class="output" id="output"><div class="output-top"><h3 id="resultTitle">Your result</h3><button class="mini" id="copy">Copy text</button></div><textarea id="result" aria-label="Generated result"></textarea></section>
+ </main>
+</div>
+<div class="bottom">NEXORA AI · CREATE BEYOND LIMITS · EARLY PROTOTYPE</div>
+</div>
+<div class="toast" id="toast">Copied to clipboard</div>
+<script>
+let currentTool='script', sinhala=false;
+const $=id=>document.getElementById(id);
+const words={
+ en:{welcome:'Create beyond limits.',intro:'Turn your ideas into scripts, captions and content plans with one creative toolkit.',panel:'What are we creating today?',sub:'Choose a tool to get started.',topic:'What is your content about?',platform:'Platform',tone:'Tone / Style',length:'Length',language:'Output language',details:'Extra instructions (optional)',hint:'Real AI · API connection required',generate:'✦ Generate with AI',copy:'Copy text'},
+ si:{welcome:'ඔබේ අදහස්වලට සීමාවක් නැහැ.',intro:'එකම නිර්මාණාත්මක මෙවලම් කට්ටලයකින් Scripts, Captions සහ Content Plans සකස් කරගන්න.',panel:'අද අපි මොනවද නිර්මාණය කරන්නේ?',sub:'ආරම්භ කිරීමට මෙවලමක් තෝරන්න.',topic:'ඔබේ Content එකේ මාතෘකාව කුමක්ද?',platform:'Platform එක',tone:'Style එක',length:'දිග',language:'ප්‍රතිඵලයේ භාෂාව',details:'අමතර උපදෙස් (අත්‍යවශ්‍ය නැත)',hint:'සැබෑ AI · API සම්බන්ධතාව අවශ්‍යයි',generate:'✦ AI නිර්මාණය කරන්න',copy:'Copy කරන්න'}
+};
+function setLang(){let w=sinhala?words.si:words.en;['welcome','intro','panel','sub','topic','platform','tone','length','language','details','hint','generate','copy'].forEach(k=>{let id={panel:'panelTitle',sub:'panelSub',topic:'topicLabel',platform:'platformLabel',tone:'toneLabel',length:'lengthLabel',language:'languageLabel',details:'detailsLabel',generate:'generate',copy:'copy'}[k]||k;$(id).textContent=w[k]});$('langBtn').textContent=sinhala?'සිං / EN':'EN / සිං'}
+$('langBtn').onclick=()=>{sinhala=!sinhala;setLang()};
+document.querySelectorAll('.tool').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tool').forEach(x=>x.classList.remove('active'));b.classList.add('active');currentTool=b.dataset.tool;$('output').classList.remove('show')});
+document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav').forEach(x=>x.classList.remove('active'));b.classList.add('active');if(b.dataset.page!=='studio'){showToast('This section will be added in a later phase.');document.querySelector('[data-page="studio"]').classList.add('active')}});
+async function generate(){
+ const topic=$('topic').value.trim();
+ if(!topic){$('topic').focus();showToast(sinhala?'මුලින් මාතෘකාවක් ඇතුළත් කරන්න.':'Please enter a topic first.');return}
+ const toolButton=$('generate'); toolButton.disabled=true; toolButton.textContent=sinhala?'AI සකස් කරමින්...':'Generating...';
+ $('output').classList.remove('show');
+ try {
+  const response=await fetch('/api/generate',{
+   method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({
+    tool:currentTool,topic,platform:$('platform').value,tone:$('tone').value,
+    length:$('length').value,language:$('language').value,details:$('details').value
+   })
+  });
+  const data=await response.json();
+  if(!response.ok) throw new Error(data.error||'Generation failed');
+  $('result').value=data.text;
+  $('resultTitle').textContent=currentTool==='script'?'AI Script':currentTool==='caption'?'AI Captions & Hashtags':currentTool==='title'?'AI Title Ideas':'AI Storyboard';
+  $('output').classList.add('show');
+  $('output').scrollIntoView({behavior:'smooth',block:'nearest'});
+ } catch(error) {
+  showToast(error.message || (sinhala?'දෝෂයක් ඇතිවුණා.':'Something went wrong.'));
+ } finally {
+  toolButton.disabled=false; toolButton.textContent=sinhala?'✦ AI නිර්මාණය කරන්න':'✦ Generate with AI';
+ }
+}
+$('generate').onclick=generate;
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('result').value);showToast(sinhala?'Copy කළා':'Copied to clipboard')}catch(e){$('result').select();showToast('Select and copy the text')}};
+function showToast(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2200)}
+</script>
+</body>
+</html>
